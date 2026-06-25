@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Send Message</title>
+	<style>
+		body { font-family: Georgia, 'Times New Roman', serif; background:#fff; }
+		.card {
+			max-width:720px; margin:30px auto; background:#efefef; padding:28px; border-radius:4px; box-shadow:0 0 0 1px #ddd inset;
+		}
+		h1 { font-size:48px; margin:0 0 18px; }
+		label { display:block; margin:12px 0 6px; font-weight:600; }
+		input[type="text"], input[type="email"], textarea {
+			width:100%; padding:12px; border:1px solid #999; box-sizing:border-box; font-size:16px; background:#fff;
+		}
+		textarea { min-height:100px; resize:vertical; }
+		.error { background:#ffe6e6; border:1px solid #e00; color:#800; padding:10px; margin-bottom:12px; border-radius:4px; }
+		.success { background:#e6ffea; border:1px solid #0a0; color:#060; padding:10px; margin-bottom:12px; border-radius:4px; }
+		.btn {
+			display:block; width:100%; margin-top:14px; padding:18px 20px; background:#000; color:#fff; border-radius:10px; border:2px solid #222; font-size:20px; font-weight:700; cursor:pointer;
+		}
+		.btn:active { transform:translateY(1px); }
+	</style>
+</head>
+<body>
+<div class="card">
+	<h1>Send Message</h1>
+	<div id="formMessage" aria-live="polite"></div>
+
+	<form id="myForm" novalidate>
+		<label for="name">Name:</label>
+		<input type="text" id="name" name="name" placeholder="Laurance Svekis" required>
+
+		<label for="email">Email:</label>
+		<input type="email" id="email" name="email" placeholder="gappcourses+100@email.com" required>
+
+		<label for="message">Message:</label>
+		<textarea id="message" name="message" placeholder="Hello World" required></textarea>
+
+		<button type="submit" class="btn">Send Message</button>
+	</form> 
+</div>
+<script>
+const form = document.getElementById('myForm');
+const out = document.getElementById('formMessage');
+function show(type, text){
+	out.innerHTML = '';
+	const d = document.createElement('div');
+	d.className = type === 'error' ? 'error' : 'success';
+	d.textContent = text;
+	out.appendChild(d);
+}
+function validateEmail(email){
+	// simple email pattern
+	return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+}
+form.addEventListener('submit', function(e){
+	e.preventDefault();
+	out.innerHTML = '';
+
+	const name = document.getElementById('name').value.trim();
+	const email = document.getElementById('email').value.trim();
+	const message = document.getElementById('message').value.trim();
+
+	let errors = [];
+	if(!name) errors.push('Name is required.');
+	if(!email) errors.push('Email is required.');
+	else if(!validateEmail(email)) errors.push('Please enter a valid email address.');
+	if(!message) errors.push('Message is required.');
+
+	if(errors.length){
+		show('error', errors.join(' '));
+		return;
+	}
+
+	// Simulate successful submit
+	show('success', 'Message sent successfully.');
+	form.reset();
+	setTimeout(()=>{ out.innerHTML = ''; }, 4000);
+});
+</script>
+</body>
+</html>

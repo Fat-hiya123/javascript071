@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+            font-family: 'Times New Roman', Times, serif;
+            margin: 20px;
+            text-align: center;
+        }
+        input[type="number"] {
+            padding: 5px;
+            margin-right: 10px;
+        }
+        button {
+            padding: 5px 10px;
+        }
+        #result {
+            margin-top: 20px;
+            font-weight: bold;
+            font-size: medium;
+        }
+    </style>
+</head>
+<body>
+    <p>
+        <label for="num1">1<span>st</span> Number:</label>
+        <input type="number" id="num1" name="num1" >
+    </p>
+    <p>
+        <label for="num2">2<span>nd</span> Number:</label>
+        <input type="number" id="num2" name="num2"  >
+    </p>
+    <p><button onclick="multiply()">Multiply</button>
+         <button onclick="divide()">Divide</button></p>
+    <p id="result"></p>
+<script>
+function multiply() {
+    let num1 = parseFloat(document.getElementById("num1").value);
+    let num2 = parseFloat(document.getElementById("num2").value);
+    let product = num1 * num2;
+    document.getElementById("result").innerHTML = "The result is: " + product;
+}
+
+function divide() {
+    let num1 = parseFloat(document.getElementById("num1").value);
+    let num2 = parseFloat(document.getElementById("num2").value);
+    let quotient = num1 / num2;
+    document.getElementById("result").innerHTML = "The result is: " + quotient;
+}
+</script>
+</body>
+</html>

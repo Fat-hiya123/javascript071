@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+            font-family: 'Times New Roman', Times, serif;
+            margin: 20px;
+            text-align: center;
+        }
+        input[type="text"] {
+            padding: 5px;
+            margin-right: 10px;
+        }
+        button {
+            padding: 5px 10px;
+        }
+        #message {
+            margin-top: 20px;
+            font-weight: bold;
+        }   
+        </style>
+</head>
+<body>
+    <p>What is your name?</p>
+    <p><input type="text" id="nameInput" name="name" placeholder="Laurance Svekis"> <button onclick="submitName()">Submit</button></p>
+    <p id="message"></p>
+<script>
+function submitName() {
+    let name = document.getElementById("nameInput").value;
+ document.getElementById("message").innerHTML = "Welcome to the site " + name;   
+}
+</script>
+</body>
+</html>
+

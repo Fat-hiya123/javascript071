@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pizza Order Form</title>
+
+    <style>
+
+        body{
+            font-family: Arial, sans-serif;
+            background-color: #fcf8f8;
+        }
+
+        .container{
+            width: 850px;
+            margin: 20px auto;
+            border: 1px solid gray;
+            padding: 15px;
+            background-color: rgb(196, 195, 195);
+        }
+
+        h2{
+            text-align: center;
+        }
+
+        fieldset.mainfield legend {
+            text-align: center;
+        }
+        
+        fieldset{
+            margin-bottom: 15px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .row{
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+        }
+
+        .row label{
+            width: 150px;
+        }
+
+        input[type="text"],input[type="email"],input[type="password"], input[type="number"], select, textarea{
+            width: 200px;
+            padding: 5px;
+        }
+
+        input[type="radio"], input[type="checkbox"]{
+            width: auto;
+        }
+
+        textarea{
+            resize: none;
+        }
+
+        input[type="submit"], input[type="reset"]{
+            padding: 8px 15px;
+            margin-right: 10px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+    <fieldset class="mainfield">
+        <legend>PIZZA ORDER FORM</legend>
+        
+        <form onsubmit="return validateForm()">
+            <fieldset>
+                <legend>Delivery Address</legend>
+                <div class="row">
+                    <label for="fullname">Full Name:</label>
+                    <input type="text" id="fullname" placeholder="Enter your full name" title="Full Name">
+                    <label for="address">Street Address:</label>
+                    <input type="text" id="address" placeholder="Enter street address" title="Street Address">
+                </div>
+                <div class="row">
+                    <label for="phone">Phone:</label>
+                    <input type="text" id="phone" placeholder="Enter phone number" title="Phone Number">
+                    <label for="email">Email:</label>
+                    <input type="email" id="email" placeholder="Enter email address" title="Email Address">
+                </div>
+                <div class="row">
+                    <label for="password">Password:</label>
+                    <input type="password" id="password" placeholder="Enter password" title="Password">
+                </div>
+
+            </fieldset>
+            <fieldset>
+                <legend>Payment Information</legend>
+                <div class="row">
+                    <label>Card Type:</label>
+                    <label for="card-visa"><input type="radio" id="card-visa" name="card" value="Visa"> Visa</label>
+                    <label for="card-mastercard"><input type="radio" id="card-mastercard" name="card" value="MasterCard"> MasterCard</label>
+                    <label for="cardnumber">Card Number:</label>
+                    <input type="text" id="cardnumber" placeholder="Enter card number" title="Card Number">
+                </div>
+                
+                <div class="row">
+                    <label for="cardname">Name on Card:</label>
+                    <input type="text" id="cardname" placeholder="Enter card holder name" title="Card Holder Name">
+                </div>
+            </fieldset>
+            
+            <fieldset>
+                <legend>Customize Your Pizza</legend>
+                <div class="row">
+                    <label for="pizza-size">Pizza Size:</label>
+                    <select id="pizza-size" name="pizza-size" title="Pizza Size">
+                        <option>Large</option>
+                        <option>Medium</option>
+                        <option>Small</option>
+                    </select>
+                    <label for="quantity">Quantity:</label>
+                    <input type="number" id="quantity" name="quantity">
+                </div>
+                <div class="row">
+                    <label>Spices:</label>
+                    <label for="spice-blackpepper"><input type="checkbox" id="spice-blackpepper" name="spice" value="Black Pepper" title="Black Pepper"> Black Pepper</label>
+                    <label for="spice-bellpeppers"><input type="checkbox" id="spice-bellpeppers" name="spice" value="Bell Peppers" title="Bell Peppers"> Bell Peppers</label>
+                    <label for="spice-mayonnaise"><input type="checkbox" id="spice-mayonnaise" name="spice" value="Mayonnaise" title="Mayonnaise"> Mayonnaise</label>
+                </div>
+                
+                <div class="row">
+                    <label for="other-requirements">Other Requirements:</label>
+                    <textarea id="other-requirements" name="other-requirements" rows="4" placeholder="Enter any other requirements" title="Other Requirements"></textarea>
+                </div>
+            </fieldset>
+            <input type="reset" value="Clear Order">
+            <input type="submit" value="Place Order">
+        
+        </fieldset>
+    </form>
+
+</div>
+
+<script>
+
+function validateForm(){
+
+let fullname =
+document.getElementById("fullname").value;
+
+if(fullname==""){
+alert("Please enter full name");
+return false;
+}
+
+let address =
+document.getElementById("address").value;
+
+if(address==""){
+alert("Please enter address");
+return false;
+}
+
+let phone =
+document.getElementById("phone").value;
+
+if(!/^\d{10}$/.test(phone)){
+alert("Phone number must be exactly 10 digits");
+return false;
+}
+
+let email =
+document.getElementById("email").value;
+
+if(email==""){
+alert("Enter valid email");
+return false;
+}
+
+let password =
+document.getElementById("password").value;
+
+if(password.length < 5 ||
+password.length > 15){
+
+alert("Password must be between 5 and 15 characters");
+return false;
+}
+
+let card =
+document.querySelector('input[name="card"]:checked');
+
+if(!card){
+alert("Select card type");
+return false;
+}
+
+let cardnumber =
+document.getElementById("cardnumber").value;
+
+if(cardnumber==""){
+alert("Enter card number");
+return false;
+}
+
+let cardname =
+document.getElementById("cardname").value;
+
+if(cardname==""){
+alert("Enter card holder name");
+return false;
+}
+
+alert("Form Submitted Successfully");
+
+return true;
+}
+
+</script>
+
+</body>
+</html>
